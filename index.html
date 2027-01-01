@@ -3,40 +3,112 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ROBLOX.com</title>
+  <title>Home - ROBLOX</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <header>
-    <a href="/">ROBLOX</a>
-    <nav aria-label="Primary">
-      <a href="#play">Play</a>
-      <a href="#about">About</a>
-      <a href="#platforms">Platforms</a>
-    </nav>
+  <!-- Top Blue Navigation Bar -->
+  <header class="rbx-header">
+    <div class="header-left">
+      <button id="sidebar-toggle" class="icon-btn" aria-label="Toggle Menu">☰</button>
+      <a href="#" class="rbx-logo">ROBLOX</a>
+      <nav class="top-nav">
+        <a href="#">Games</a>
+        <a href="#">Catalog</a>
+        <a href="#">Develop</a>
+        <a href="#">ROBUX</a>
+      </nav>
+    </div>
+
+    <div class="header-center">
+      <div class="search-box">
+        <input type="text" id="search-input" placeholder="Search" />
+        <button id="search-btn" aria-label="Search">🔍</button>
+      </div>
+    </div>
+
+    <div class="header-right">
+      <span class="user-age">13+</span>
+      <span class="stat-pill" title="Messages">✉ <small>3</small></span>
+      <span class="stat-pill" title="Friends">👤 <small>1</small></span>
+      <span class="stat-pill robux-pill" title="Robux">R$ <small>425</small></span>
+      <button class="icon-btn" title="Settings">⚙</button>
+    </div>
   </header>
 
-  <main>
-    <section id="auth">
-      <h1>Sign up and start having fun!</h1>
-      <form>
-        <label>Birthday
-          <select name="month"><option>January</option></select>
-          <select name="day"><option>01</option></select>
-          <select name="year"><option>2017</option></select>
-        </label>
-        <button type="submit">Sign Up</button>
-      </form>
-    </section>
+  <div class="app-layout">
+    <!-- Left White Sidebar -->
+    <aside id="left-sidebar" class="rbx-sidebar">
+      <div class="sidebar-user">
+        <div class="avatar-circle small">B</div>
+        <span class="username">Builderman</span>
+      </div>
+      <hr />
+      <ul class="sidebar-links">
+        <li class="active"><a href="#">🏠 Home</a></li>
+        <li><a href="#">👤 Profile</a></li>
+        <li><a href="#">✉ Messages</a></li>
+        <li><a href="#">👥 Friends <span class="badge">1</span></a></li>
+        <li><a href="#">👕 Avatar</a></li>
+        <li><a href="#">🎒 Inventory</a></li>
+        <li><a href="#">⇄ Trade</a></li>
+        <li><a href="#">🛡 Groups</a></li>
+        <li><a href="#">📰 Blog</a></li>
+      </ul>
+      <a href="#" class="upgrade-btn">Upgrade Now</a>
+    </aside>
 
-    <section id="about">
-      <h2>What is Roblox?</h2>
-      <p>User-generated 3D games and social hangouts.</p>
-    </section>
+    <!-- Main Content Canvas -->
+    <main class="rbx-main">
+      <!-- Greeting Banner -->
+      <section class="greeting-header">
+        <div class="avatar-circle large">B</div>
+        <h1>Hello, Builderman!</h1>
+      </section>
 
-    <section id="platforms">
-      <h2>Roblox on your device</h2>
-      <p>PC, Mac, iOS, Android, Amazon devices, and Xbox One [0.7.1].</p>
-    </section>
-  </main>
+      <!-- Friends Row -->
+      <section class="home-section">
+        <div class="section-header">
+          <h2>Friends (9)</h2>
+          <a href="#" class="see-all">See All →</a>
+        </div>
+        <div class="card-panel friends-row" id="friends-list"></div>
+      </section>
+
+      <!-- Continue Playing -->
+      <section class="home-section">
+        <div class="section-header">
+          <h2>Continue Playing</h2>
+          <a href="#" class="see-all">See All →</a>
+        </div>
+        <div class="games-grid" id="continue-games"></div>
+      </section>
+
+      <!-- Recommended -->
+      <section class="home-section">
+        <div class="section-header">
+          <h2>Recommended</h2>
+          <a href="#" class="see-all">See All →</a>
+        </div>
+        <div class="games-grid" id="recommended-games"></div>
+      </section>
+
+      <!-- My Feed -->
+      <section class="home-section">
+        <div class="section-header">
+          <h2>My Feed</h2>
+        </div>
+        <div class="card-panel feed-box">
+          <div class="feed-input-row">
+            <input type="text" id="feed-input" placeholder="What are you up to?" />
+            <button id="feed-share-btn" class="primary-btn">Share</button>
+          </div>
+          <ul class="feed-list" id="feed-list"></ul>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
 </body>
 </html>
